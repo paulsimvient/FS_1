@@ -1,0 +1,10 @@
+{
+  "isaac_sim_data_dir": "./isaacsim_data",
+  "telemetry_data_dir": "_out_sdrec",
+  "npy_data_dir": "public/telemetry/_out_sdrec",
+  "scenario_data_dir": "./scenarios",
+  "recording_data_dir": "./recordings",
+  "auto_monitor_data": true,
+  "data_retention_days": 30,
+  "max_file_size_mb": 1000
+}

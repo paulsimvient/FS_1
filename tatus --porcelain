@@ -1,0 +1,8 @@
+[33m53d59890[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m Update .gitignore to exclude data/, 1/, 2/ directories and commit IsaacSim integration changes
+[33mea1fe208[m Update project structure and dependencies - Remove node_modules, update .gitignore, clean up build artifacts
+[33me57d1bfd[m Implement ForgeSim branding and IsaacSim directory configuration - Updated application branding to ForgeSim with custom logo and teal color scheme - Implemented IsaacSim installation directory selection in LiveSimulation page - Added backend API endpoints for IsaacSim directory management - Updated IsaacSim service to use dynamic installation path - Enhanced directory selection UI with custom prompt-based selection - Fixed NPY processing errors and backend startup issues - Updated navigation and removed MBSE Thread Overview page - Implemented comprehensive T&E workflow in ScenarioBuilder - Added proper error handling and API stability improvements
+[33m05d319d3[m Implement ForgeSim branding and comprehensive T&E workflow - Rename Synthetic Environment to Digital Test Environment - Add ForgeSim logo and branding throughout the application - Implement 5-step T&E workflow in ScenarioBuilder - Update navigation and remove MBSE Thread Overview and Platform Specifications pages - Fix backend enum issues and Project model validation - Add 3D viewer components and Assets page - Update mock data to focus on XM-30 sensor testing - Apply ForgeSim teal color scheme and styling
+[33m27413523[m more sim updates related to real backend
+[33m18f2743b[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m update
+[33m45f62a04[m updated docker
+[33m4f38f3c4[m Initial commit

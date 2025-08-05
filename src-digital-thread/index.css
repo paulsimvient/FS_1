@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .bg-dashboard-bg {
+    background-color: #23272f; /* Custom dashboard background color - now dark */
+  }
+  .text-dashboard-text {
+    color: #f3f4f6; /* Light text for dark background */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-foundry-800;
+  }
+  
+  body {
+    @apply bg-dashboard-bg text-dashboard-text font-sans;
+  }
+  
+  /* Custom scrollbar for Palantir-style */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-foundry-900;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-foundry-700 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-foundry-600;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-foundry-900 border border-foundry-800 rounded-lg p-4 shadow-lg;
+  }
+  
+  .card-hover {
+    @apply card transition-all duration-200;
+  }
+  .card-hover:hover {
+    background-color: #262b36; /* foundry-800 */
+    border-color: #374151;     /* foundry-700 */
+  }
+  
+  .btn-primary {
+    @apply bg-accent-600 hover:bg-accent-700 text-white px-4 py-2 rounded-md font-medium transition-colors duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-foundry-800 hover:bg-foundry-700 text-foundry-100 px-4 py-2 rounded-md font-medium transition-colors duration-200;
+  }
+  
+  .input-field {
+    @apply bg-foundry-900 border border-foundry-700 text-foundry-100 px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent;
+  }
+  
+  .status-success {
+    @apply text-success-400 bg-success-900/20 border-success-700;
+  }
+  
+  .status-warning {
+    @apply text-warning-400 bg-warning-900/20 border-warning-700;
+  }
+  
+  .status-error {
+    @apply text-error-400 bg-error-900/20 border-error-700;
+  }
+  
+  .status-info {
+    @apply text-accent-400 bg-accent-900/20 border-accent-700;
+  }
+} 

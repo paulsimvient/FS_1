@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WebSocket Test Client</title>
+  <style>
+    body { font-family: sans-serif; margin: 2em; }
+    #log { border: 1px solid #ccc; height: 200px; overflow-y: auto; padding: 1em; margin-bottom: 1em; }
+    #status { font-weight: bold; }
+    .error { color: red; }
+    .connected { color: green; }
+  </style>
+</head>
+<body>
+  <h1>WebSocket Test Client</h1>
+  <div>Status: <span id="status" class="disconnected">Disconnected</span></div>
+  <button id="connectBtn">Connect</button>
+  <button id="disconnectBtn" disabled>Disconnect</button>
+  <div>
+    <input type="text" id="messageInput" placeholder="Type a message...">
+    <button id="sendBtn" disabled>Send</button>
+  </div>
+  <div id="log"></div>
+  <script>
+    let ws = null;
+    const status = document.getElementById('status');
+    const log = document.getElementById('log');
+    const connectBtn = document.getElementById('connectBtn');
+    const disconnectBtn = document.getElementById('disconnectBtn');
+    const sendBtn = document.getElementById('sendBtn');
+    const messageInput = document.getElementById('messageInput');
+
+    function logMsg(msg, type = '') {
+      const div = document.createElement('div');
+      if (type) div.className = type;
+      div.textContent = msg;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function setStatus(connected) {
+      status.textContent = connected ? 'Connected' : 'Disconnected';
+      status.className = connected ? 'connected' : 'error';
+      connectBtn.disabled = connected;
+      disconnectBtn.disabled = !connected;
+      sendBtn.disabled = !connected;
+    }
+
+    connectBtn.onclick = () => {
+      ws = new WebSocket('ws://localhost:8081/ws');
+      ws.onopen = () => {
+        setStatus(true);
+        logMsg('Connected to WebSocket', 'connected');
+      };
+      ws.onmessage = (e) => {
+        logMsg('Received: ' + e.data);
+      };
+      ws.onerror = (e) => {
+        logMsg('WebSocket error', 'error');
+      };
+      ws.onclose = () => {
+        setStatus(false);
+        logMsg('WebSocket disconnected', 'error');
+      };
+    };
+
+    disconnectBtn.onclick = () => {
+      if (ws) ws.close();
+    };
+
+    sendBtn.onclick = () => {
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(messageInput.value);
+        logMsg('Sent: ' + messageInput.value);
+        messageInput.value = '';
+      }
+    };
+
+    messageInput.addEventListener('keyup', function(e) {
+      if (e.key === 'Enter') sendBtn.click();
+    });
+
+    setStatus(false);
+  </script>
+</body>
+</html> 
